@@ -17,6 +17,9 @@ An object with the following fields:
 - role
 
 
-The function should do whatever it needs to determine if the username and password combination is valid then return the required object.
+The function should do whatever it needs to determine if the username and password combination is valid then return the required object. If the credentials are not valid, the function must raise an Error. 
+
+This has the interesting side effect that the `users` table will be populated as people log into the system. If the function returns a user object, we assume it is a valid user so we add a record for it if it doesn't already exist.
+
 
 Getting this to be plug-and-play could be as simple as requiring there to be python file called "schoool_authenticator.py" for example, that will be imported by the core authentication code. The checked-in version will use some simple scheme to demonstrate that it works, but each school's file would be custom-written for the login system they have in place.
